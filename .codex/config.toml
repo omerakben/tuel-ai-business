@@ -1,0 +1,88 @@
+# ============================================================================
+# Codex CLI project configuration — tuel-ai-business
+# Bootstrapped from agent-codex config.template.toml on 2026-07-16.
+# Updated 2026-07-16: GPT-5.6 family (GA 2026-07-09), autonomous approvals.
+# ============================================================================
+# This is a documentation-only repo (markdown, CSV, JSON). No build, no tests.
+# Project docs: AGENTS.md (symlink to CLAUDE.md) carries the repo guidance.
+# ============================================================================
+
+# Core settings — GPT-5.6 three-tier family: sol (flagship), terra (everyday
+# workhorse, ~GPT-5.5 quality at half cost), luna (volume/speed).
+model = "gpt-5.6-sol"
+model_reasoning_effort = "ultra"
+
+# Autonomy: no approval prompts, writes scoped to this workspace. Network is
+# enabled so research and web_search work unattended. Delete the sandbox line
+# to fall back to the global ~/.codex/config.toml (danger-full-access).
+approval_policy = "never"
+sandbox = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = true
+
+# Optional feature flags
+web_search = "live"
+
+[features]
+# Enable other features as needed
+
+# ============================================================================
+# Profiles — select with `codex --profile <name>`
+# ============================================================================
+
+# Everyday drafting and bulk doc edits at half the cost:
+[profiles.terra]
+model = "gpt-5.6-terra"
+model_reasoning_effort = "high"
+
+# Cheap, fast mechanical passes (formatting, renames, CSV cleanup):
+[profiles.luna]
+model = "gpt-5.6-luna"
+model_reasoning_effort = "medium"
+
+# Deep read-only review of specs and governance docs:
+[profiles.review]
+model = "gpt-5.6-sol"
+model_reasoning_effort = "xhigh"
+sandbox = "read-only"
+
+# ============================================================================
+# Curated MCP servers (verified package names)
+# None enabled: this repo is prose and product specs — no docs lookup,
+# browser, or database work. Uncomment only when a task needs one.
+# ============================================================================
+
+# Context7 documentation MCP
+# [mcp_servers.context7]
+# command = "npx"
+# args = ["-y", "@upstash/context7-mcp"]
+# startup_timeout_sec = 10
+# tool_timeout_sec = 60
+
+# Playwright MCP
+# [mcp_servers.playwright]
+# command = "npx"
+# args = ["-y", "@playwright/mcp"]
+# startup_timeout_sec = 15
+# tool_timeout_sec = 120
+
+# PostgreSQL MCP
+# Required: DATABASE_URL
+# [mcp_servers.postgres]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-postgres"]
+# startup_timeout_sec = 10
+# tool_timeout_sec = 60
+
+# Filesystem MCP (grant explicit allowed paths)
+# [mcp_servers.filesystem]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "/allowed/path"]
+# startup_timeout_sec = 5
+# tool_timeout_sec = 30
+
+# GitHub MCP over SSE (OAuth)
+# [mcp_servers.github]
+# type = "sse"
+# url = "https://mcp.github.com/sse"
