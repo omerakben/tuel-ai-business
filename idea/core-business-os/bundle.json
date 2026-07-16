@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "id": "core-business-os",
+  "kind": "cowork-project-folder",
+  "title": "Core Business OS",
+  "version": "0.1.0",
+  "layout": "single-layer",
+  "entrypoint": "00-START-HERE.md",
+  "mount": ".",
+  "requires": [],
+  "risk": "medium",
+  "recommended_official_plugins": [
+    "productivity",
+    "small-business"
+  ],
+  "note": "This manifest is a repository convention and is not automatically interpreted by Claude Cowork."
+}
